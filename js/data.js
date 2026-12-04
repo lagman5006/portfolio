@@ -181,6 +181,32 @@ window.PORTFOLIO = {
       },
     },
     {
+      id: "forensic-library",
+      title: "Forensic Library",
+      tagline: "Book reading & sales app with encrypted offline reader",
+      type: "fullstack",
+      frame: "phone",
+      year: 2026,
+      logo: "images/opt/forensic-library/logo.webp",
+      summary:
+        "Buy books through a Telegram bot and read them offline in an encrypted reader — Flutter app, admin panel and API.",
+      description:
+        "Forensic Library is my own product, built solo end to end — backend, admin panel, Telegram bot and mobile app. It is a system for selling and reading books. Admins upload a book's PDF, cover and glossary in the admin panel and publish it. A reader taps Buy in the Flutter app, sends the payment receipt to the Telegram bot, and once an admin approves it a unique login is generated and delivered by the bot. The book is then downloaded, encrypted on the device and read offline. The backend is a Fastify API on PostgreSQL with Argon2id passwords, rate-limited logins and rotating refresh tokens.",
+      features: [
+        "Book catalogue, store and personal library",
+        "Encrypted downloads and offline PDF reader with glossary",
+        "Purchase flow via Telegram bot with receipt upload",
+        "Admin approval auto-generates and sends login credentials",
+        "React + Tailwind admin panel: books, payments, settings",
+        "Argon2id, login lockout, rotating refresh tokens, push notifications",
+      ],
+      stack: ["Flutter", "Dart", "Node.js", "Fastify", "PostgreSQL", "grammY", "React", "Tailwind CSS", "Firebase Messaging"],
+      images: [],
+      links: {
+        playStore: "in_progress",
+      },
+    },
+    {
       id: "zonic",
       title: "Zonic",
       tagline: "Run, capture territory, compete",
@@ -299,32 +325,6 @@ window.PORTFOLIO = {
             live: "https://i-teach.uz/",
           },
         },
-        {
-          id: "forensic-library",
-          title: "Forensic Library",
-          tagline: "Book reading & sales app with encrypted offline reader",
-          type: "fullstack",
-          frame: "phone",
-          year: 2026,
-          logo: "images/opt/forensic-library/logo.webp",
-          summary:
-            "Buy books through a Telegram bot and read them offline in an encrypted reader — Flutter app, admin panel and API.",
-          description:
-            "Forensic Library is a system for selling and reading books. Admins upload a book's PDF, cover and glossary in the admin panel and publish it. A reader taps Buy in the Flutter app, sends the payment receipt to the Telegram bot, and once an admin approves it a unique login is generated and delivered by the bot. The book is then downloaded, encrypted on the device and read offline. The backend is a Fastify API on PostgreSQL with Argon2id passwords, rate-limited logins and rotating refresh tokens.",
-          features: [
-            "Book catalogue, store and personal library",
-            "Encrypted downloads and offline PDF reader with glossary",
-            "Purchase flow via Telegram bot with receipt upload",
-            "Admin approval auto-generates and sends login credentials",
-            "React + Tailwind admin panel: books, payments, settings",
-            "Argon2id, login lockout, rotating refresh tokens, push notifications",
-          ],
-          stack: ["Flutter", "Dart", "Node.js", "Fastify", "PostgreSQL", "grammY", "React", "Tailwind CSS", "Firebase Messaging"],
-          images: [],
-          links: {
-            playStore: "in_progress",
-          },
-        },
       ],
     },
     {
@@ -332,8 +332,8 @@ window.PORTFOLIO = {
       name: "IT Progress",
       url: "https://it-progress.uz/",
       role: "Flutter Developer",
-      since: "Jul 2026",
-      until: "Nov 2026",
+      since: "July 2026",
+      until: "November 2026",
       projects: [
           {
             id: "skor-xodimlar",
@@ -469,11 +469,11 @@ window.PORTFOLIO = {
     {
       when: "Nov 2026 — Now",
       title: "Full-Stack Developer · iTeach",
-      text: "Building the iTeach English-learning platform end to end — NestJS APIs, React panels and the Flutter app — plus a new book reading & sales app.",
+      text: "Building the iTeach English-learning platform end to end — NestJS APIs, React panels and the Flutter app.",
       current: true,
     },
     {
-      when: "Jul 2026 — Nov 2026",
+      when: "July — November 2026",
       title: "Flutter Developer · IT Progress",
       text: "Built and maintained the company's production apps — attendance systems, a wedding-venue marketplace and a retail/warehouse app.",
     },

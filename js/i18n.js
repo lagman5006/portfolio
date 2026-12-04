@@ -342,7 +342,7 @@ window.I18N = {
     uz: {
       companies: {
         iteach: { role: "Full-Stack dasturchi", since: "2026-yil noyabr" },
-        "it-progress": { role: "Flutter dasturchi", since: "2026-yil iyul", until: "2026-yil noyabr" },
+        "it-progress": { role: "Flutter dasturchi", since: "2026-yil iyul", until: "noyabr" },
       },
       services: {
         mobile: { layer: "Mijoz · Mobil", title: "Mobil ilovalar", text: "Clean architecture, silliq animatsiyalar va internetsiz ishlaydigan ma'lumotlar bilan iOS va Android uchun kross-platforma ilovalar." },
@@ -350,7 +350,7 @@ window.I18N = {
         backend: { layer: "Server · Ma'lumotlar", title: "Backend va API", text: "Mahsulotlarning uzluksiz ishlashini ta'minlaydigan xavfsiz REST API, autentifikatsiya, ma'lumotlar bazalari va deploy." },
       },
       journey: [
-        { when: "2026-yil noyabr — hozir", title: "Full-Stack dasturchi · iTeach", text: "iTeach ingliz tili platformasini to'liq yarataman — NestJS API, React panellar va Flutter ilova — hamda kitob o'qish va sotish uchun yangi ilova." },
+        { when: "2026-yil noyabr — hozir", title: "Full-Stack dasturchi · iTeach", text: "iTeach ingliz tili platformasini to'liq yarataman — NestJS API, React panellar va Flutter ilova." },
         { when: "2026-yil iyul — noyabr", title: "Flutter dasturchi · IT Progress", text: "Kompaniyaning ishlab turgan ilovalarini yaratdim va qo'llab-quvvatladim — davomat tizimlari, to'yxonalar marketpleysi va savdo/ombor ilovasi." },
         { when: "Frilans", title: "Full-Stack dasturchi", text: "To'liq mahsulotlar yarataman — mobil va veb-ilovalar hamda ularning ortidagi backend va ma'lumotlar bazalari." },
         { when: "2025 — 2026", title: "StartUp dasturi · Najot Ta'lim", text: "Jamoada mahsulot yaratish, ilovalarni App Store va Google Play'ga chiqarish. Dizayn patternlar va clean architecture amalda." },
@@ -374,7 +374,7 @@ window.I18N = {
         "forensic-library": {
           tagline: "Shifrlangan internetsiz o'qish bilan kitob o'qish va sotish ilovasi",
           summary: "Kitobni Telegram bot orqali sotib olib, shifrlangan o'qish oynasida internetsiz o'qish — Flutter ilova, admin panel va API.",
-          description: "Forensic Library — kitob sotish va o'qish tizimi. Admin panelda kitobning PDF fayli, muqovasi va lug'ati yuklanadi va nashr qilinadi. O'quvchi ilovada «Sotib olish»ni bosadi, to'lov chekini Telegram botga yuboradi, admin tasdiqlagach unikal login avtomatik yaratilib, bot orqali yuboriladi. So'ng kitob yuklab olinadi, qurilmada shifrlanadi va internetsiz o'qiladi. Backend — PostgreSQL ustidagi Fastify API: Argon2id parollar, cheklangan login urinishlari va almashinadigan refresh tokenlar.",
+          description: "Forensic Library — o'zimning mahsulotim: backend, admin panel, Telegram bot va mobil ilovani to'liq o'zim yaratganman. Bu kitob sotish va o'qish tizimi. Admin panelda kitobning PDF fayli, muqovasi va lug'ati yuklanadi va nashr qilinadi. O'quvchi ilovada «Sotib olish»ni bosadi, to'lov chekini Telegram botga yuboradi, admin tasdiqlagach unikal login avtomatik yaratilib, bot orqali yuboriladi. So'ng kitob yuklab olinadi, qurilmada shifrlanadi va internetsiz o'qiladi. Backend — PostgreSQL ustidagi Fastify API: Argon2id parollar, cheklangan login urinishlari va almashinadigan refresh tokenlar.",
           features: [
             "Kitoblar katalogi, do'kon va shaxsiy kutubxona",
             "Shifrlangan yuklab olish va lug'atli internetsiz PDF o'quvchi",
@@ -522,7 +522,7 @@ window.I18N = {
     ru: {
       companies: {
         iteach: { role: "Full-Stack разработчик", since: "ноябрь 2026" },
-        "it-progress": { role: "Flutter-разработчик", since: "июль 2026", until: "ноябрь 2026" },
+        "it-progress": { role: "Flutter-разработчик", since: "июль", until: "ноябрь 2026" },
       },
       services: {
         mobile: { layer: "Клиент · Мобайл", title: "Мобильные приложения", text: "Кроссплатформенные приложения для iOS и Android с чистой архитектурой, плавной анимацией и работой офлайн." },
@@ -530,7 +530,7 @@ window.I18N = {
         backend: { layer: "Сервер · Данные", title: "Бэкенд и API", text: "Надёжные REST API, авторизация, базы данных и деплой, благодаря которым продукты работают без перебоев." },
       },
       journey: [
-        { when: "Ноябрь 2026 — сейчас", title: "Full-Stack разработчик · iTeach", text: "Создаю платформу изучения английского iTeach целиком — API на NestJS, панели на React и Flutter-приложение, — а также новое приложение для чтения и продажи книг." },
+        { when: "Ноябрь 2026 — сейчас", title: "Full-Stack разработчик · iTeach", text: "Создаю платформу изучения английского iTeach целиком — API на NestJS, панели на React и Flutter-приложение." },
         { when: "Июль — ноябрь 2026", title: "Flutter-разработчик · IT Progress", text: "Разрабатывал и поддерживал рабочие приложения компании — системы учёта посещаемости, маркетплейс свадебных залов и приложение для торговли и склада." },
         { when: "Фриланс", title: "Full-Stack разработчик", text: "Создаю продукты целиком — мобильные и веб-клиенты вместе с бэкендом и базами данных." },
         { when: "2025 — 2026", title: "StartUp-программа · Najot Ta'lim", text: "Командная разработка продуктов, публикация приложений в App Store и Google Play. Паттерны проектирования и чистая архитектура на практике." },
@@ -554,7 +554,7 @@ window.I18N = {
         "forensic-library": {
           tagline: "Приложение для чтения и продажи книг с зашифрованным офлайн-чтением",
           summary: "Покупка книг через Telegram-бота и чтение офлайн в зашифрованной читалке — Flutter-приложение, админ-панель и API.",
-          description: "Forensic Library — система продажи и чтения книг. В админ-панели загружаются PDF книги, обложка и словарь, затем книга публикуется. Читатель нажимает «Купить» в приложении и отправляет чек об оплате Telegram-боту; после подтверждения админом автоматически создаётся уникальный логин, который бот присылает пользователю. Книга скачивается, шифруется на устройстве и читается без интернета. Бэкенд — API на Fastify и PostgreSQL: пароли Argon2id, ограничение попыток входа и ротация refresh-токенов.",
+          description: "Forensic Library — мой собственный продукт: бэкенд, админ-панель, Telegram-бота и мобильное приложение я создал полностью сам. Это система продажи и чтения книг. В админ-панели загружаются PDF книги, обложка и словарь, затем книга публикуется. Читатель нажимает «Купить» в приложении и отправляет чек об оплате Telegram-боту; после подтверждения админом автоматически создаётся уникальный логин, который бот присылает пользователю. Книга скачивается, шифруется на устройстве и читается без интернета. Бэкенд — API на Fastify и PostgreSQL: пароли Argon2id, ограничение попыток входа и ротация refresh-токенов.",
           features: [
             "Каталог книг, магазин и личная библиотека",
             "Зашифрованная загрузка и офлайн PDF-читалка со словарём",
