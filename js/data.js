@@ -255,151 +255,227 @@ window.PORTFOLIO = {
     ------------------------------------------------------------------- */
   ],
 
-  // Ish joyi — kompaniya loyihalari "Work" (freelance) ro'yxatidan alohida ko'rsatiladi
-  company: {
-    name: "IT Progress",
-    url: "https://it-progress.uz/",
-    role: "Flutter Developer",
-    since: "Jul 2026",
-  },
-
-  // Kompaniyada ishlagan loyihalar — maydonlar `projects` bilan bir xil.
-  // Rasmlar hali yo'q: images/opt/<id>/ ga qo'shib, `images` massiviga yozing.
-  companyProjects: [
+  // Ish joylari — kompaniya loyihalari "Work" (freelance) ro'yxatidan alohida ko'rsatiladi.
+  // Birinchisi — hozirgi ish joyi. `until` bo'lmasa "hozirgacha" deb ko'rsatiladi.
+  // `projects` maydonlari `projects` massivi bilan bir xil.
+  companies: [
     {
-      id: "skor-xodimlar",
-      title: "Skor Xodimlar",
-      tagline: "Staff attendance & field-team tracking",
-      type: "mobile",
-      frame: "phone",
-      year: 2026,
-      summary:
-        "Face-verified check-in, GPS geofencing and a live map of field staff for managers — with payroll and reports built in.",
-      description:
-        "Skor Xodimlar is an employee attendance system for organisations with offices, branches and field teams. Staff check in with a selfie verified by on-device face detection inside an assigned GPS zone, while a background location service keeps the manager's live map up to date. Managers get a separate dashboard with daily and monthly reports, late-arrival and early-leave lists, leave requests and payroll.",
-      features: [
-        "Check-in / check-out with ML Kit face verification",
-        "GPS geofencing — managers assign work zones per employee",
-        "Real-time staff map with movement history on Yandex Maps",
-        "Manager dashboard: daily & monthly reports, latecomers, payroll",
-        "Leave & absence requests with approval flow",
-        "Push notifications and 4 languages (UZ, RU, EN, KG)",
+      id: "iteach",
+      name: "iTeach",
+      url: "https://i-teach.uz/",
+      role: "Full-Stack Developer",
+      since: "Nov 2026",
+      projects: [
+        {
+          id: "iteach",
+          title: "iTeach",
+          tagline: "English learning platform — app, web panels & API",
+          type: "fullstack",
+          frame: "phone",
+          year: 2026,
+          summary:
+            "An English-learning platform with lessons, vocabulary games, an AI speaking partner and live IELTS mock speaking calls — mobile app, admin panel and API.",
+          description:
+            "iTeach is an online English school. Students learn in the Flutter app through a unit-by-unit roadmap of video lessons, vocabulary cards and games, an AI speaking partner, and CEFR / IELTS mock exams with live one-to-one speaking calls over WebRTC. Mentors and admins run courses, groups, materials and payments from a React web panel, and a separate sales dashboard tracks leads and contracts. I work across the whole stack — NestJS APIs on PostgreSQL, the React panels and the Flutter app — in a pnpm + Turborepo monorepo with Docker-based deploys.",
+          features: [
+            "Unit roadmap with video lessons, materials and assignments",
+            "Vocabulary cards, word games, leaderboard and in-app shop",
+            "AI speaking partner with instant results",
+            "CEFR & IELTS mock exams with live WebRTC speaking calls",
+            "Mentor chat, live lessons, push notifications and payments",
+            "Admin / mentor web panel and a sales dashboard for leads",
+          ],
+          stack: ["Flutter", "Riverpod", "NestJS", "TypeScript", "PostgreSQL", "TypeORM", "React", "WebRTC", "Socket.IO", "Docker", "Turborepo"],
+          images: [
+            "images/opt/iteach/iteach-1.webp",
+            "images/opt/iteach/iteach-2.webp",
+            "images/opt/iteach/iteach-3.webp",
+            "images/opt/iteach/iteach-4.webp",
+            "images/opt/iteach/iteach-5.webp",
+          ],
+          links: {
+            appStore: "https://apps.apple.com/uz/app/iteach/id6797769925",
+            playStore: "https://play.google.com/store/apps/details?id=uz.iteach.app",
+            live: "https://i-teach.uz/",
+          },
+        },
+        {
+          id: "forensic-library",
+          title: "Forensic Library",
+          tagline: "Book reading & sales app with encrypted offline reader",
+          type: "fullstack",
+          frame: "phone",
+          year: 2026,
+          logo: "images/opt/forensic-library/logo.webp",
+          summary:
+            "Buy books through a Telegram bot and read them offline in an encrypted reader — Flutter app, admin panel and API.",
+          description:
+            "Forensic Library is a system for selling and reading books. Admins upload a book's PDF, cover and glossary in the admin panel and publish it. A reader taps Buy in the Flutter app, sends the payment receipt to the Telegram bot, and once an admin approves it a unique login is generated and delivered by the bot. The book is then downloaded, encrypted on the device and read offline. The backend is a Fastify API on PostgreSQL with Argon2id passwords, rate-limited logins and rotating refresh tokens.",
+          features: [
+            "Book catalogue, store and personal library",
+            "Encrypted downloads and offline PDF reader with glossary",
+            "Purchase flow via Telegram bot with receipt upload",
+            "Admin approval auto-generates and sends login credentials",
+            "React + Tailwind admin panel: books, payments, settings",
+            "Argon2id, login lockout, rotating refresh tokens, push notifications",
+          ],
+          stack: ["Flutter", "Dart", "Node.js", "Fastify", "PostgreSQL", "grammY", "React", "Tailwind CSS", "Firebase Messaging"],
+          images: [],
+          links: {
+            playStore: "in_progress",
+          },
+        },
       ],
-      stack: ["Flutter", "Dart", "BLoC", "Clean Architecture", "ML Kit", "Yandex MapKit", "Geolocator", "Firebase Messaging", "Dio", "GetIt"],
-      images: [
-        "images/opt/skor-xodimlar/xodimlar-1.webp",
-        "images/opt/skor-xodimlar/xodimlar-2.webp",
-        "images/opt/skor-xodimlar/xodimlar-3.webp",
-        "images/opt/skor-xodimlar/xodimlar-4.webp",
-        "images/opt/skor-xodimlar/xodimlar-5.webp",
-      ],
-      links: {
-        appStore: "https://apps.apple.com/uz/app/skor-xodimlar/id6797519944",
-        playStore: "https://play.google.com/store/apps/details?id=uz.skor.hodimlar",
-      },
     },
     {
-      id: "skor-maktab",
-      title: "Skor Maktab",
-      tagline: "School attendance & parent notifications",
-      type: "mobile",
-      frame: "phone",
-      year: 2026,
-      summary:
-        "Face-ID attendance for schools: parents get instant arrival alerts, teachers manage classes, admins see the full picture.",
-      description:
-        "Skor Maktab is a school monitoring and attendance system. Students are registered by face scan at the entrance, and parents instantly receive a push notification when their child arrives or leaves. Teachers manage classes and mark attendance manually when needed, while the school administration sees daily, weekly, monthly and yearly statistics, canteen expenses and AI-generated analysis. Premium features are unlocked with a yearly subscription paid through Click.",
-      features: [
-        "Face-scan attendance with ML Kit face detection",
-        "Instant arrival / departure notifications for parents",
-        "Class and student management, manual attendance for teachers",
-        "Daily, weekly, monthly and yearly attendance statistics",
-        "Canteen expenses and AI-powered attendance analysis",
-        "Yearly subscription via Click payments, Excel export",
+      id: "it-progress",
+      name: "IT Progress",
+      url: "https://it-progress.uz/",
+      role: "Flutter Developer",
+      since: "Jul 2026",
+      until: "Nov 2026",
+      projects: [
+          {
+            id: "skor-xodimlar",
+            title: "Skor Xodimlar",
+            tagline: "Staff attendance & field-team tracking",
+            type: "mobile",
+            frame: "phone",
+            year: 2026,
+            summary:
+              "Face-verified check-in, GPS geofencing and a live map of field staff for managers — with payroll and reports built in.",
+            description:
+              "Skor Xodimlar is an employee attendance system for organisations with offices, branches and field teams. Staff check in with a selfie verified by on-device face detection inside an assigned GPS zone, while a background location service keeps the manager's live map up to date. Managers get a separate dashboard with daily and monthly reports, late-arrival and early-leave lists, leave requests and payroll.",
+            features: [
+              "Check-in / check-out with ML Kit face verification",
+              "GPS geofencing — managers assign work zones per employee",
+              "Real-time staff map with movement history on Yandex Maps",
+              "Manager dashboard: daily & monthly reports, latecomers, payroll",
+              "Leave & absence requests with approval flow",
+              "Push notifications and 4 languages (UZ, RU, EN, KG)",
+            ],
+            stack: ["Flutter", "Dart", "BLoC", "Clean Architecture", "ML Kit", "Yandex MapKit", "Geolocator", "Firebase Messaging", "Dio", "GetIt"],
+            images: [
+              "images/opt/skor-xodimlar/xodimlar-1.webp",
+              "images/opt/skor-xodimlar/xodimlar-2.webp",
+              "images/opt/skor-xodimlar/xodimlar-3.webp",
+              "images/opt/skor-xodimlar/xodimlar-4.webp",
+              "images/opt/skor-xodimlar/xodimlar-5.webp",
+            ],
+            links: {
+              appStore: "https://apps.apple.com/uz/app/skor-xodimlar/id6797519944",
+              playStore: "https://play.google.com/store/apps/details?id=uz.skor.hodimlar",
+            },
+          },
+          {
+            id: "skor-maktab",
+            title: "Skor Maktab",
+            tagline: "School attendance & parent notifications",
+            type: "mobile",
+            frame: "phone",
+            year: 2026,
+            summary:
+              "Face-ID attendance for schools: parents get instant arrival alerts, teachers manage classes, admins see the full picture.",
+            description:
+              "Skor Maktab is a school monitoring and attendance system. Students are registered by face scan at the entrance, and parents instantly receive a push notification when their child arrives or leaves. Teachers manage classes and mark attendance manually when needed, while the school administration sees daily, weekly, monthly and yearly statistics, canteen expenses and AI-generated analysis. Premium features are unlocked with a yearly subscription paid through Click.",
+            features: [
+              "Face-scan attendance with ML Kit face detection",
+              "Instant arrival / departure notifications for parents",
+              "Class and student management, manual attendance for teachers",
+              "Daily, weekly, monthly and yearly attendance statistics",
+              "Canteen expenses and AI-powered attendance analysis",
+              "Yearly subscription via Click payments, Excel export",
+            ],
+            stack: ["Flutter", "Dart", "Riverpod", "Provider", "ML Kit", "Camera", "Firebase Messaging", "Click API", "REST API"],
+            images: [
+              "images/opt/skor-maktab/maktab-1.webp",
+              "images/opt/skor-maktab/maktab-2.webp",
+              "images/opt/skor-maktab/maktab-3.webp",
+              "images/opt/skor-maktab/maktab-4.webp",
+            ],
+            links: {
+              appStore: "https://apps.apple.com/uz/app/skor-maktab/id6800694358",
+              playStore: "https://play.google.com/store/apps/details?id=uz.skorfaceid.app",
+            },
+          },
+          {
+            id: "toyxona",
+            title: "Toyxona.uz",
+            tagline: "Wedding venue & services marketplace",
+            type: "mobile",
+            frame: "phone",
+            year: 2026,
+            summary:
+              "Find and book wedding halls and event services — with separate panels for venue owners and service providers.",
+            description:
+              "Toyxona.uz is a marketplace for planning weddings and events in Uzbekistan. Clients browse wedding halls, check real-time availability on a calendar, compare packages and send booking requests. Venue owners manage their halls, schedule and incoming requests from their own panel, and service providers (photographers, musicians, decorators and more) showcase their portfolio. Built-in chat, reviews, bonuses, promo codes and referrals keep everyone connected.",
+            features: [
+              "Venue search with availability calendar and day sessions",
+              "Booking requests with confirm / reject flow for owners",
+              "Owner panel: venues, schedule, requests and dashboard",
+              "Provider panel with portfolio for event services",
+              "Chat, reviews, favourites, bonuses, promo codes and referrals",
+              "Sign in with phone OTP, Google or Apple · push notifications",
+            ],
+            stack: ["Flutter", "Dart", "Provider", "REST API", "Firebase Messaging", "Google Sign-In", "Sign in with Apple", "Table Calendar"],
+            images: [
+              "images/opt/toyxona/toyxona-1.webp",
+              "images/opt/toyxona/toyxona-2.webp",
+              "images/opt/toyxona/toyxona-3.webp",
+              "images/opt/toyxona/toyxona-4.webp",
+              "images/opt/toyxona/toyxona-5.webp",
+              "images/opt/toyxona/toyxona-6.webp",
+            ],
+            links: {
+              appStore: "https://apps.apple.com/uz/app/toyxonauz/id6796257426",
+              playStore: "https://play.google.com/store/apps/details?id=uz.toyxona.app",
+            },
+          },
+          {
+            id: "osiyo-bozor",
+            title: "Osiyo Bozor",
+            tagline: "Sales & warehouse app for a building-materials market",
+            type: "mobile",
+            frame: "phone",
+            year: 2026,
+            summary:
+              "Point of sale, stock control and tax-receipt QR scanning for building-materials shops — keeps working offline.",
+            description:
+              "Osiyo Bozor is a sales and warehouse management app for building-materials shops (metal, timber, paint) at the Osiyo market. It connects to the OSIYO SYSTEM Tadbirkor API: sellers manage the catalogue, receive stock, make sales and scan fiscal receipt QR codes, which are verified against the tax service (OFD) and synced to the server. A local SQLite database keeps the app usable when the internet drops, and tokens refresh silently in the background.",
+            features: [
+              "Product catalogue with categories, stock-ins and per-product stats",
+              "Cart and point-of-sale checkout, sales history",
+              "Fiscal receipt QR scanning with signed OFD verification",
+              "Warehouse summary and low-stock attention list",
+              "Dashboard and reports; scanner-operator role",
+              "Offline mode on SQLite with automatic token refresh",
+            ],
+            stack: ["Flutter", "Dart", "Riverpod", "GoRouter", "SQLite", "Mobile Scanner", "REST API", "Firebase Messaging"],
+            images: [
+              "images/opt/osiyo-bozor/osiyo-1.webp",
+              "images/opt/osiyo-bozor/osiyo-2.webp",
+              "images/opt/osiyo-bozor/osiyo-3.webp",
+              "images/opt/osiyo-bozor/osiyo-4.webp",
+            ],
+            links: {
+              playStore: "in_progress",
+            },
+          },
       ],
-      stack: ["Flutter", "Dart", "Riverpod", "Provider", "ML Kit", "Camera", "Firebase Messaging", "Click API", "REST API"],
-      images: [
-        "images/opt/skor-maktab/maktab-1.webp",
-        "images/opt/skor-maktab/maktab-2.webp",
-        "images/opt/skor-maktab/maktab-3.webp",
-        "images/opt/skor-maktab/maktab-4.webp",
-      ],
-      links: {
-        appStore: "https://apps.apple.com/uz/app/skor-maktab/id6800694358",
-        playStore: "https://play.google.com/store/apps/details?id=uz.skorfaceid.app",
-      },
-    },
-    {
-      id: "toyxona",
-      title: "Toyxona.uz",
-      tagline: "Wedding venue & services marketplace",
-      type: "mobile",
-      frame: "phone",
-      year: 2026,
-      summary:
-        "Find and book wedding halls and event services — with separate panels for venue owners and service providers.",
-      description:
-        "Toyxona.uz is a marketplace for planning weddings and events in Uzbekistan. Clients browse wedding halls, check real-time availability on a calendar, compare packages and send booking requests. Venue owners manage their halls, schedule and incoming requests from their own panel, and service providers (photographers, musicians, decorators and more) showcase their portfolio. Built-in chat, reviews, bonuses, promo codes and referrals keep everyone connected.",
-      features: [
-        "Venue search with availability calendar and day sessions",
-        "Booking requests with confirm / reject flow for owners",
-        "Owner panel: venues, schedule, requests and dashboard",
-        "Provider panel with portfolio for event services",
-        "Chat, reviews, favourites, bonuses, promo codes and referrals",
-        "Sign in with phone OTP, Google or Apple · push notifications",
-      ],
-      stack: ["Flutter", "Dart", "Provider", "REST API", "Firebase Messaging", "Google Sign-In", "Sign in with Apple", "Table Calendar"],
-      images: [
-        "images/opt/toyxona/toyxona-1.webp",
-        "images/opt/toyxona/toyxona-2.webp",
-        "images/opt/toyxona/toyxona-3.webp",
-        "images/opt/toyxona/toyxona-4.webp",
-        "images/opt/toyxona/toyxona-5.webp",
-        "images/opt/toyxona/toyxona-6.webp",
-      ],
-      links: {
-        appStore: "https://apps.apple.com/uz/app/toyxonauz/id6796257426",
-        playStore: "https://play.google.com/store/apps/details?id=uz.toyxona.app",
-      },
-    },
-    {
-      id: "osiyo-bozor",
-      title: "Osiyo Bozor",
-      tagline: "Sales & warehouse app for a building-materials market",
-      type: "mobile",
-      frame: "phone",
-      year: 2026,
-      summary:
-        "Point of sale, stock control and tax-receipt QR scanning for building-materials shops — keeps working offline.",
-      description:
-        "Osiyo Bozor is a sales and warehouse management app for building-materials shops (metal, timber, paint) at the Osiyo market. It connects to the OSIYO SYSTEM Tadbirkor API: sellers manage the catalogue, receive stock, make sales and scan fiscal receipt QR codes, which are verified against the tax service (OFD) and synced to the server. A local SQLite database keeps the app usable when the internet drops, and tokens refresh silently in the background.",
-      features: [
-        "Product catalogue with categories, stock-ins and per-product stats",
-        "Cart and point-of-sale checkout, sales history",
-        "Fiscal receipt QR scanning with signed OFD verification",
-        "Warehouse summary and low-stock attention list",
-        "Dashboard and reports; scanner-operator role",
-        "Offline mode on SQLite with automatic token refresh",
-      ],
-      stack: ["Flutter", "Dart", "Riverpod", "GoRouter", "SQLite", "Mobile Scanner", "REST API", "Firebase Messaging"],
-      images: [
-        "images/opt/osiyo-bozor/osiyo-1.webp",
-        "images/opt/osiyo-bozor/osiyo-2.webp",
-        "images/opt/osiyo-bozor/osiyo-3.webp",
-        "images/opt/osiyo-bozor/osiyo-4.webp",
-      ],
-      links: {
-        playStore: "in_progress",
-      },
     },
   ],
 
   journey: [
     {
-      when: "Jul 2026 — Now",
-      title: "Flutter Developer · IT Progress",
-      text: "Building and maintaining the company's production apps — attendance systems, a wedding-venue marketplace and a retail/warehouse app.",
+      when: "Nov 2026 — Now",
+      title: "Full-Stack Developer · iTeach",
+      text: "Building the iTeach English-learning platform end to end — NestJS APIs, React panels and the Flutter app — plus a new book reading & sales app.",
       current: true,
+    },
+    {
+      when: "Jul 2026 — Nov 2026",
+      title: "Flutter Developer · IT Progress",
+      text: "Built and maintained the company's production apps — attendance systems, a wedding-venue marketplace and a retail/warehouse app.",
     },
     {
       when: "Freelance",

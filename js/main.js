@@ -30,9 +30,10 @@
   const typeLabel = (type) => t(`type.${type}`);
 
   // Freelance + kompaniya loyihalari — qidiruv, modal va hisoblagichlar uchun
-  const companyProjects = data.companyProjects || [];
+  const companies = data.companies || [];
+  const companyProjects = companies.flatMap((c) => c.projects);
   const allProjects = [...data.projects, ...companyProjects];
-  const isCompany = (p) => companyProjects.includes(p);
+  const companyOf = (p) => companies.find((c) => c.projects.includes(p));
 
   // ---------- Counters derived from data ----------
   const isLiveStore = (url) => Boolean(url && url !== "in_progress");
@@ -204,7 +205,7 @@
     return list
       .map((p, i) => {
         const badges = [];
-        if (isCompany(p)) badges.push(`<span class="badge badge-company">${esc(data.company.name)}</span>`);
+        if (companyOf(p)) badges.push(`<span class="badge badge-company">${esc(companyOf(p).name)}</span>`);
         if (isLiveStore(p.links.appStore) || isLiveStore(p.links.playStore)) badges.push(`<span class="badge badge-live">${esc(t("badge.stores"))}</span>`);
         else if (p.links.playStore === "in_progress" || p.links.appStore === "in_progress") badges.push(`<span class="badge badge-soon">${esc(t("badge.in_progress"))}</span>`);
         else if (p.links.live) badges.push(`<span class="badge badge-live">${esc(t("badge.live"))}</span>`);
@@ -234,18 +235,28 @@
   function renderCompany(wasShown = false) {
     const section = $("#company");
     if (!section) return;
-    if (!companyProjects.length || !data.company) return section.remove();
-    const c = data.company;
-    const ct = tr().company || {};
-    $("[data-company]").innerHTML = `<a class="company-strip reveal ${wasShown ? "in" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener">
-        <span class="company-name">${esc(c.name)}</span>
-        <span class="muted">${esc(ct.role || c.role)} · ${esc(ct.since || c.since)} — ${esc(t("company.now"))}</span>
-        <span class="mono muted">${esc(new URL(c.url).host)} ↗</span>
-      </a>`;
-    const cgrid = $("[data-company-projects]");
-    cgrid.innerHTML = projectCards(companyProjects, false);
-    bindSpotlight(cgrid);
-    reveal($("#company"), wasShown);
+    if (!companyProjects.length) return section.remove();
+    const wrap = $("[data-companies]");
+    wrap.innerHTML = companies
+      .filter((c) => c.projects.length)
+      .map((c) => {
+        const ct = tr().companies?.[c.id] || {};
+        const current = !c.until;
+        const status = current
+          ? `<span class="badge badge-live">${esc(t("company.current"))}</span>`
+          : `<span class="badge">${esc(t("company.former"))}</span>`;
+        return `<div class="company-block">
+          <a class="company-strip reveal ${wasShown ? "in" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener">
+            <span class="company-name">${esc(c.name)}</span>${status}
+            <span class="muted">${esc(ct.role || c.role)} · ${esc(ct.since || c.since)} — ${esc(current ? t("company.now") : ct.until || c.until)}</span>
+            <span class="mono muted">${esc(new URL(c.url).host)} ↗</span>
+          </a>
+          <div class="projects">${projectCards(c.projects, false)}</div>
+        </div>`;
+      })
+      .join("");
+    bindSpotlight(wrap);
+    reveal(section, wasShown);
   }
 
   // Filter chips — only categories that have projects
@@ -464,7 +475,7 @@
     if (!p) return;
     const same = current === p && dlg.open;
     current = p;
-    $("[data-pd-meta]").innerHTML = `${p.logo ? `<img class="pd-logo" src="${esc(p.logo)}" alt="" width="28" height="28">` : ""}<span class="badge">${esc(typeLabel(p.type))}</span>${isCompany(p) ? `<span class="badge badge-company">${esc(data.company.name)}</span>` : ""}<span class="mono muted">${p.year}</span>`;
+    $("[data-pd-meta]").innerHTML = `${p.logo ? `<img class="pd-logo" src="${esc(p.logo)}" alt="" width="28" height="28">` : ""}<span class="badge">${esc(typeLabel(p.type))}</span>${companyOf(p) ? `<span class="badge badge-company">${esc(companyOf(p).name)}</span>` : ""}<span class="mono muted">${p.year}</span>`;
     $("[data-pd-title]").textContent = p.title;
     $("[data-pd-tagline]").textContent = L(p, "tagline");
     $("[data-pd-desc]").textContent = L(p, "description");
@@ -519,7 +530,7 @@
   dlg.addEventListener("close", () => {
     if (dlg.open) return; // reopened with another project before this event fired
     document.documentElement.classList.remove("no-scroll");
-    if (current && location.hash === `#project/${current.id}`) history.replaceState(null, "", isCompany(current) ? "#company" : "#work");
+    if (current && location.hash === `#project/${current.id}`) history.replaceState(null, "", companyOf(current) ? "#company" : "#work");
     current = null;
   });
   dlg.addEventListener("click", (e) => {
@@ -574,7 +585,7 @@
     ...allProjects.map((p) => ({
       group: t("cmdk.projects"),
       label: p.title,
-      hint: isCompany(p) ? data.company.name : typeLabel(p.type),
+      hint: companyOf(p)?.name ?? typeLabel(p.type),
       run: () => {
         history.replaceState(null, "", `#project/${p.id}`);
         openProject(p.id);
@@ -582,7 +593,7 @@
     })),
     { group: t("cmdk.navigate"), label: t("cmdk.home"), run: () => scrollToId("home") },
     { group: t("cmdk.navigate"), label: t("nav.work"), run: () => scrollToId("work") },
-    ...(companyProjects.length ? [{ group: t("cmdk.navigate"), label: data.company.name, run: () => scrollToId("company") }] : []),
+    ...(companyProjects.length ? [{ group: t("cmdk.navigate"), label: t("nav.company"), run: () => scrollToId("company") }] : []),
     { group: t("cmdk.navigate"), label: t("nav.services"), run: () => scrollToId("services") },
     { group: t("cmdk.navigate"), label: t("nav.journey"), run: () => scrollToId("journey") },
     { group: t("cmdk.navigate"), label: t("nav.contact"), run: () => scrollToId("contact") },

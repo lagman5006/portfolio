@@ -476,7 +476,8 @@ kbd {
 .badge-soon::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .badge-company { color: var(--accent-2); border-color: rgb(34 211 238 / 0.3); background: rgb(34 211 238 / 0.08); }
 
-/* IT Progress — kompaniya bo'limi */
+/* Ish joylari — kompaniya bo'limi */
+.company-block + .company-block { margin-top: 56px; }
 .company-strip {
   display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap;
   margin-bottom: 24px; padding: 16px 22px; border-radius: 16px;
