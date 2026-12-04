@@ -2,6 +2,9 @@
    Rahmatullo Ergashev — Portfolio
    ========================================================= */
 
+/* Sahifalar orasida (index ↔ cv) silliq o'tish — Cross-document View Transitions */
+@view-transition { navigation: auto; }
+
 :root {
   --bg: #07080c;
   --bg-2: #0c0e15;
@@ -407,6 +410,10 @@ kbd {
 .section { padding-block: clamp(80px, 12vw, 140px) 0; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.75rem; }
 .eyebrow { font-family: var(--mono); font-size: 0.8rem; color: var(--accent-soft); letter-spacing: 0.02em; margin-bottom: 0.9rem; }
+/* Sarlavhalar qatorlarga teng bo'linadi, matnda yolg'iz so'z qolmaydi */
+h1, h2, h3, .section-title { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
 .section-title { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.04em; font-weight: 600; }
 .section-title .serif { font-size: 1.08em; }
 .section-lead { color: var(--muted); max-width: 440px; font-size: 1.02rem; }
@@ -682,6 +689,18 @@ dialog { color: var(--text); }
 .project-dialog[open] { animation: dlg-in 0.45s var(--ease); }
 .project-dialog[open]::backdrop, .cmdk[open]::backdrop { animation: fade-in 0.3s ease; }
 @keyframes dlg-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+
+/* Yopilishda ham silliq chiqish — @starting-style + allow-discrete */
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog, .cmdk, .project-dialog::backdrop, .cmdk::backdrop {
+    transition: opacity 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+  }
+  .project-dialog:not([open]), .cmdk:not([open]),
+  .project-dialog:not([open])::backdrop, .cmdk:not([open])::backdrop { opacity: 0; }
+  @starting-style {
+    .project-dialog[open], .cmdk[open], .project-dialog[open]::backdrop, .cmdk[open]::backdrop { opacity: 0; }
+  }
+}
 @keyframes fade-in { from { opacity: 0; } }
 
 .pd { display: grid; grid-template-columns: 1.05fr 1fr; max-height: calc(100dvh - 40px); overflow-y: auto; }

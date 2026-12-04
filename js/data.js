@@ -28,7 +28,7 @@ window.PORTFOLIO = {
     stack: {
       mobile: ["Flutter", "Dart"],
       web: ["React", "Next.js", "TypeScript"],
-      backend: ["Node.js", "PostgreSQL", "Docker"],
+      backend: ["Node.js", "NestJS", "PostgreSQL", "Docker"],
     },
   },
 
@@ -53,7 +53,7 @@ window.PORTFOLIO = {
       layer: "Server · Data",
       title: "Backend & APIs",
       text: "Secure REST APIs, authentication, databases and deployments that keep products running.",
-      tools: ["Node.js", "REST API", "PostgreSQL", "Docker", "JWT Auth", "Git"],
+      tools: ["Node.js", "NestJS", "REST API", "WebSocket / WebRTC", "PostgreSQL", "Docker", "Turborepo"],
     },
   ],
 
